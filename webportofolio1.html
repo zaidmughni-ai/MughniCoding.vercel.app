@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M. Zaid Mughni Fatihudin</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:#080a12;color:#fff;overflow:hidden;height:100vh}
+header{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid #1e2436}
+.logo{font-weight:800;font-size:17px}.logo span{color:#a78bfa}
+nav{display:flex;gap:8px}
+nav button{border:none;cursor:pointer;background:transparent;color:#94a3b8;font-size:14px;font-weight:600;padding:8px 14px;border-radius:100px}
+nav button.active{background:#fff;color:#000}
+.main{max-width:1100px;margin:auto;padding:24px;height:calc(100vh - 73px);overflow:hidden}
+.page{display:none;height:100%;overflow:hidden}
+.page.active{display:block}
+.hero{display:flex;gap:30px;align-items:center;height:100%}
+.hero-left{flex:1}
+.hero-right{width:260px;height:300px;border-radius:24px;overflow:hidden;border:2px solid #2e354a;flex-shrink:0}
+.hero-right img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:48px;line-height:1.05;letter-spacing:-2px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#94a3b8;margin-top:12px;line-height:1.6}
+.btns{margin-top:18px;display:flex;gap:10px}
+.btn1{background:#fff;color:#000;padding:11px 18px;border-radius:100px;font-weight:700;font-size:14px;border:none;cursor:pointer}
+.btn2{border:1px solid #2e354a;background:transparent;padding:11px 18px;border-radius:100px;font-weight:600;font-size:14px;color:#fff;cursor:pointer}
+h2{font-size:26px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.card{background:#10131f;border:1px solid #1e2436;border-radius:16px;overflow:hidden}
+.card img{width:100%;height:150px;object-fit:cover;display:block}
+.card .txt{padding:12px}
+.card h3{font-size:14px;margin-bottom:4px}
+.card p{font-size:12px;color:#94a3b8;line-height:1.5}
+.tag{font-size:11px;background:#1e293b;padding:3px 9px;border-radius:100px;color:#a5b4fc}
+.skills{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.skill{background:#10131f;border:1px solid #1e2436;padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.social{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.social a{background:#10131f;border:1px solid #1e2436;padding:11px 16px;border-radius:100px;color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+@media(max-width:750px){body{overflow:auto;height:auto}.main{height:auto;overflow:visible}.hero{flex-direction:column-reverse}.hero-right{width:100%;height:260px}.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:34px}nav button{font-size:12px;padding:6px 10px}.logo{font-size:14px}}
+@media(max-width:450px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">M. Zaid Mughni <span>Fatihudin</span></div>
+<nav>
+<button onclick="show('home')" id="btn-home" class="active">Home</button>
+<button onclick="show('boarding')" id="btn-boarding">Boarding Pass</button>
+<button onclick="show('sertifikat')" id="btn-sertifikat">Sertifikat</button>
+<button onclick="show('about')" id="btn-about">About</button>
+</nav>
+</header>
+
+<div class="main">
+<div class="page active" id="page-home">
+<div class="hero">
+<div class="hero-left">
+<h1>Halo saya<br><span>M. Zaid Mughni Fatihudin</span></h1>
+<p>Dari Tangerang, Kec. Neglasari.<br>Student & Aspiring Cyber Security Researcher. NASA Enthusiast - Artemis, Dragonfly, Mars 2020 & Roman.</p>
+<div class="skills"><div class="skill">HTML</div><div class="skill">CSS</div><div class="skill">JavaScript</div><div class="skill">Python</div><div class="skill">Cyber Security</div></div>
+<div class="btns"><button class="btn1" onclick="show('sertifikat')">Lihat Sertifikat</button><button class="btn2" onclick="show('about')">Hubungi Saya</button></div>
+</div>
+<div class="hero-right"><img src="foto.jpg"></div>
+</div>
+</div>
+
+<div class="page" id="page-boarding">
+<h2>Boarding Pass</h2>
+<div class="grid">
+<div class="card"><img src="boarding-pass-Zaid-Mughni (1).jpeg"><div class="txt"><span class="tag">Dragonfly</span><h3>Dragonfly Boarding Pass</h3><p>Zaid Mughni - Mission to Titan 2028</p></div></div>
+<div class="card"><img src="IMG-20261217-WA5446.jpg"><div class="txt"><span class="tag">Artemis II</span><h3>Boarding Pass: Artemis II</h3><p>M2M2026238900AII - Around The Moon</p></div></div>
+<div class="card"><img src="IMG-20261217-WA6572.jpg"><div class="txt"><span class="tag">Mars 2020</span><h3>Boarding Pass: Mars 2020</h3><p>M2M111635974790 - Jezero Crater</p></div></div>
+</div>
+</div>
+
+<div class="page" id="page-sertifikat">
+<h2>Sertifikat</h2>
+<div class="grid">
+<div class="card"><img src="IMG-20261217-WA1965_1.jpg"><div class="txt"><span class="tag">NASA At Home</span><h3>Certificate of Appreciation</h3><p>Virtual tour NASA</p></div></div>
+<div class="card"><img src="IMG-20261217-WA5911.jpg"><div class="txt"><span class="tag">NASA Moon</span><h3>Observe The Moon 2026</h3><p>Certificate of Participation</p></div></div>
+<div class="card"><img src="IMG-20261217-WA8319.jpg"><div class="txt"><span class="tag">Roman</span><h3>Roman Telescope</h3><p>Pixel ID: 01570937</p></div></div>
+<div class="card"><img src="IMG-20261217-WA8319.jpg"><div class="txt"><span class="tag">Cybersecurity</span><h3>Certificate of Appreciation</h3><p>18 December 2026</p></div></div>
+<div class="card"><img src="recapme-2026-fax.png"><div class="txt"><span class="tag">TryHackMe</span><h3>TryHackMe Wrapped 2026</h3><p>Rooms: 1 - Zerologon</p></div></div>
+<div class="card"><img src="lifelong-learning-2026-440px.png"><div class="txt"><span class="tag">CertiProf</span><h3>Continuous Learner</h3><p>Lifelong Learning 2026</p></div></div>
+</div>
+</div>
+
+<div class="page" id="page-about">
+<h2>About</h2>
+<p style="color:#94a3b8;line-height:1.7;max-width:600px">Halo! Saya Zaid dari Tangerang, Kec. Neglasari. Saya suka coding, cyber security, dan luar angkasa.</p>
+<div class="social">
+<a href="https://www.tiktok.com/@Mughni_511" target="_blank">TikTok @Mughni_511</a>
+<a href="https://www.youtube.com/@MughniVerse" target="_blank">YouTube @MughniVerse</a>
+<a href="https://www.instagram.com/Mughni_511" target="_blank">Instagram @Mughni_511</a>
+</div>
+<p style="color:#64748b;font-size:13px;margin-top:30px">© 2026 M. Zaid Mughni Fatihudin - Tangerang, Neglasari</p>
+</div>
+</div>
+
+<script>
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById('page-'+id).classList.add('active');
+document.getElementById('btn-'+id).classList.add('active');
+}
+</script>
+</body>
+</html>
