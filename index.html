@@ -27,8 +27,8 @@ nav button.active{background:#fff;color:#000}
 .btn2{border:1px solid #2e354a;background:transparent;padding:10px 16px;border-radius:100px;font-weight:600;font-size:13px;color:#fff;cursor:pointer}
 h2{font-size:24px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#10131f;border:1px solid #1e2436;border-radius:14px;overflow:hidden}
-.card img{width:100%;height:130px;object-fit:cover;display:block;background:#222}
+.card{background:#10131f;border:1px solid #1e2436;border-radius:14px;overflow:hidden;cursor:pointer}
+.card img{width:100%;height:150px;object-fit:contain;display:block;background:#fff}
 .card .txt{padding:12px}
 .card h3{font-size:14px}
 .card p{font-size:12px;color:#94a3b8;line-height:1.5;margin-top:4px}
@@ -37,6 +37,14 @@ h2{font-size:24px;margin-bottom:14px}
 .skill{background:#10131f;border:1px solid #1e2436;padding:8px 12px;border-radius:10px;font-weight:700;font-size:12px}
 .social{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .social a{background:#10131f;border:1px solid #1e2436;padding:10px 14px;border-radius:100px;color:#fff;text-decoration:none;font-size:13px;font-weight:600}
+.contact-box{background:#10131f;border:1px solid #1e2436;border-radius:16px;padding:16px;margin-top:18px;max-width:500px}
+.contact-box h3{font-size:15px;margin-bottom:10px}
+.contact-btn{display:block;background:#25D366;color:#000;text-align:center;padding:12px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;margin-top:10px}
+.contact-btn2{display:block;background:#fff;color:#000;text-align:center;padding:12px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;margin-top:8px}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:999;justify-content:center;align-items:center;padding:16px}
+.modal.open{display:flex}
+.modal img{max-width:100%;max-height:90vh;border-radius:8px;background:#fff;object-fit:contain}
+.close{position:absolute;top:16px;right:16px;background:#fff;color:#000;border:none;width:32px;height:32px;border-radius:100px;font-size:16px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -64,20 +72,20 @@ h2{font-size:24px;margin-bottom:14px}
 <div class="page" id="page-boarding">
 <h2>Boarding Pass</h2>
 <div class="grid">
-<div class="card"><img src="boarding-pass-Zaid-Mughni%20(1).jpeg"><div class="txt"><span class="tag">Dragonfly</span><h3>Dragonfly Boarding Pass</h3><p>Zaid Mughni - Titan 2028</p></div></div>
-<div class="card"><img src="IMG-20261217-WA5446.jpg"><div class="txt"><span class="tag">Artemis II</span><h3>Artemis II</h3><p>Around The Moon</p></div></div>
-<div class="card"><img src="IMG-20261217-WA6572.jpg"><div class="txt"><span class="tag">Mars 2020</span><h3>Mars 2020</h3><p>Jezero Crater</p></div></div>
+<div class="card" onclick="openImg('boarding-pass-Zaid-Mughni%20(1).jpeg')"><img src="boarding-pass-Zaid-Mughni%20(1).jpeg"><div class="txt"><span class="tag">Dragonfly</span><h3>Dragonfly Boarding Pass</h3><p>Zaid Mughni - Titan 2028</p></div></div>
+<div class="card" onclick="openImg('IMG-20261217-WA1965_1.jpg')"><img src="IMG-20261217-WA1965_1.jpg"><div class="txt"><span class="tag">Artemis II</span><h3>Artemis II</h3><p>Around The Moon</p></div></div>
+<div class="card" onclick="openImg('IMG-20261217-WA8319.jpg')"><img src="IMG-20261217-WA8319.jpg"><div class="txt"><span class="tag">Mars 2020</span><h3>Mars 2020</h3><p>Jezero Crater</p></div></div>
 </div>
 </div>
 <div class="page" id="page-sertifikat">
 <h2>Sertifikat</h2>
 <div class="grid">
-<div class="card"><img src="IMG-20261217-WA1965_1.jpg"><div class="txt"><span class="tag">NASA At Home</span><h3>Certificate of Appreciation</h3><p>Virtual tour NASA</p></div></div>
-<div class="card"><img src="IMG-20261217-WA5911.jpg"><div class="txt"><span class="tag">NASA Moon</span><h3>Observe The Moon 2026</h3><p>Certificate of Participation</p></div></div>
-<div class="card"><img src="IMG-20261217-WA8319.jpg"><div class="txt"><span class="tag">Roman</span><h3>Roman Telescope</h3><p>Pixel ID: 01570937</p></div></div>
-<div class="card"><img src="IMG-20261217-WA8319.jpg"><div class="txt"><span class="tag">Cybersecurity</span><h3>Certificate of Appreciation</h3><p>18 December 2026</p></div></div>
-<div class="card"><img src="recapme-2026-fax.png"><div class="txt"><span class="tag">TryHackMe</span><h3>TryHackMe Wrapped 2026</h3><p>Rooms: 1 - Zerologon</p></div></div>
-<div class="card"><img src="lifelong-learning-2026-440px.png"><div class="txt"><span class="tag">CertiProf</span><h3>Continuous Learner</h3><p>Lifelong Learning 2026</p></div></div>
+<div class="card" onclick="openImg('IMG-20261217-WA5446.jpg')"><img src="IMG-20261217-WA5446.jpg"><div class="txt"><span class="tag">NASA At Home</span><h3>Certificate of Appreciation</h3><p>Virtual tour NASA</p></div></div>
+<div class="card" onclick="openImg('IMG-20261217-WA5911.jpg')"><img src="IMG-20261217-WA5911.jpg"><div class="txt"><span class="tag">NASA Moon</span><h3>Observe The Moon 2026</h3><p>Certificate of Participation</p></div></div>
+<div class="card" onclick="openImg('IMG-20261217-WA6572.jpg')"><img src="IMG-20261217-WA6572.jpg"><div class="txt"><span class="tag">Roman</span><h3>Roman Telescope</h3><p>Pixel ID: 01570937</p></div></div>
+<div class="card" onclick="openImg('IMG-20261217-WA6572.jpg')"><img src="IMG-20261217-WA6572.jpg"><div class="txt"><span class="tag">Cybersecurity</span><h3>Certificate of Appreciation</h3><p>18 December 2026</p></div></div>
+<div class="card" onclick="openImg('recapme-2026-fax.png')"><img src="recapme-2026-fax.png"><div class="txt"><span class="tag">TryHackMe</span><h3>TryHackMe Wrapped 2026</h3><p>Rooms: 1 - Zerologon</p></div></div>
+<div class="card" onclick="openImg('lifelong-learning-2026-440px.png')"><img src="lifelong-learning-2026-440px.png"><div class="txt"><span class="tag">CertiProf</span><h3>Continuous Learner</h3><p>Lifelong Learning 2026</p></div></div>
 </div>
 </div>
 <div class="page" id="page-about">
@@ -88,8 +96,19 @@ h2{font-size:24px;margin-bottom:14px}
 <a href="https://www.youtube.com/@MughniVerse" target="_blank">YouTube @MughniVerse</a>
 <a href="https://www.instagram.com/Mughni_511" target="_blank">Instagram @Mughni_511</a>
 </div>
+<div class="contact-box">
+<h3>Hubungi Saya</h3>
+<p style="color:#94a3b8;font-size:14px">Telepon / WhatsApp:</p>
+<p style="font-size:20px;font-weight:800;margin-top:4px">089681889577</p>
+<a class="contact-btn" href="https://wa.me/6289681889577" target="_blank">Chat WhatsApp</a>
+<a class="contact-btn2" href="tel:089681889577">Telepon Sekarang</a>
+</div>
 <p style="color:#64748b;font-size:12px;margin-top:24px">© 2026 M. Zaid Mughni Fatihudin</p>
 </div>
+</div>
+<div class="modal" id="modal" onclick="closeImg()">
+<button class="close">×</button>
+<img id="modalImg" src="">
 </div>
 <script>
 function show(id){
@@ -100,6 +119,13 @@ for(var i=0;i<btns.length;i++){btns[i].classList.remove('active')}
 document.getElementById('page-'+id).classList.add('active');
 document.getElementById('btn-'+id).classList.add('active');
 window.scrollTo(0,0);
+}
+function openImg(src){
+document.getElementById('modalImg').src=src;
+document.getElementById('modal').classList.add('open');
+}
+function closeImg(){
+document.getElementById('modal').classList.remove('open');
 }
 </script>
 </body>
